@@ -109,7 +109,7 @@ describe.skipIf(!browserReady)("home build screen", () => {
 
     await page.goto(`${base}/app`, { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Создать" }).waitFor();
-    const topicBox = page.getByPlaceholder("Тема новой презентации…");
+    const topicBox = page.getByPlaceholder("Тема или конспект презентации…");
     expect(await topicBox.count()).toBe(1);
 
     await topicBox.fill("Италия запоздавшая нация");
@@ -129,7 +129,7 @@ describe.skipIf(!browserReady)("home build screen", () => {
     await playerStage.getByText("Делаю обложку").waitFor();
     expect(await playerStage.innerText()).toContain("Делаю обложку");
     expect(await page.locator(".build-phases li.is-now").innerText()).toBe("Обложка");
-    expect(await page.getByPlaceholder("Тема новой презентации…").count()).toBe(0);
+    expect(await page.getByPlaceholder("Тема или конспект презентации…").count()).toBe(0);
     expect(await page.getByRole("button", { name: "Делаю обложку" }).count()).toBe(0);
     const anim = await page.locator(".build-card").first().evaluate((el) => getComputedStyle(el).animationName);
     expect(anim).toBe("build-deal");
