@@ -72,28 +72,28 @@ describe("resolveDeckTheme", () => {
 
   it("calls LLM when requested is auto and returns selectable theme", async () => {
     const generateObjectFn = vi.fn(async () => ({
-      object: { theme: "bricks", reason: "Яркая тема для детей" },
+      object: { theme: "bricks", reason: "Чистая тема для питча" },
     }));
     const out = await resolveDeckTheme({
       requested: "auto",
-      topic: "Космос для 5 класса",
+      topic: "Питч стартапа инвесторам",
       locale: "ru",
-      audience: "shkola",
-      researchMarkdown: "Школьники 5 класса, яркие факты про планеты.",
+      audience: "pitch",
+      researchMarkdown: "B2B SaaS, рост MRR, следующий раунд.",
       generateObjectFn,
     });
     expect(out).toEqual({
       theme: "bricks",
-      reason: "Яркая тема для детей",
+      reason: "Чистая тема для питча",
       via: "llm",
     });
     expect(generateObjectFn).toHaveBeenCalledTimes(1);
     const args = generateObjectFn.mock.calls[0]![0];
     expect(args.schema).toBe(ThemePick);
     expect(args.system).toContain("bricks");
-    expect(args.prompt).toContain("Космос для 5 класса");
-    expect(args.prompt).toContain("яркие факты про планеты");
-    expect(args.prompt).toMatch(/\/shkola/);
+    expect(args.prompt).toContain("Питч стартапа инвесторам");
+    expect(args.prompt).toContain("B2B SaaS");
+    expect(args.prompt).toMatch(/\/pitch/);
   });
 
   it("falls back to default when LLM returns invalid theme", async () => {

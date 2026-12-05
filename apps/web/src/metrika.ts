@@ -10,8 +10,25 @@ declare global {
 /** JS goal for every interface click. Must exist on the counter. */
 export const UI_CLICK_GOAL = "ui_click";
 
-/** Create CTA from /business landing — must exist on the counter. */
+/** Create CTA from B2B landings — must exist on the counter. */
 export const CTA_CREATE_BUSINESS_GOAL = "cta_create_business";
+export const CTA_CREATE_PITCH_GOAL = "cta_create_pitch";
+export const CTA_CREATE_SALES_GOAL = "cta_create_sales";
+export const CTA_CREATE_REPORT_GOAL = "cta_create_report";
+
+/** Path (no trailing slash) → audience-specific create CTA goal. */
+export const CTA_CREATE_BY_PATH: Record<string, string> = {
+  "/business": CTA_CREATE_BUSINESS_GOAL,
+  "/biznes": CTA_CREATE_BUSINESS_GOAL,
+  "/pitch": CTA_CREATE_PITCH_GOAL,
+  "/sales": CTA_CREATE_SALES_GOAL,
+  "/report": CTA_CREATE_REPORT_GOAL,
+};
+
+export function ctaCreateGoalForPath(pathname: string): string | null {
+  const path = pathname.replace(/\/$/, "") || "/";
+  return CTA_CREATE_BY_PATH[path] ?? null;
+}
 
 /** `data-pk="cta-create"` → JS goal id `cta_create`. */
 export function pkGoalId(dataPk: string): string {
@@ -114,8 +131,9 @@ export function initPkMetrika(): void {
       const source = clickSourceFromElement(target);
       if (source.dataPk) reachPkGoal(source.dataPk);
       const path = typeof location === "undefined" ? "" : location.pathname;
-      if (source.dataPk === "cta-create" && (path === "/business" || path === "/biznes")) {
-        reachGoal(CTA_CREATE_BUSINESS_GOAL);
+      if (source.dataPk === "cta-create") {
+        const audienceGoal = ctaCreateGoalForPath(path);
+        if (audienceGoal) reachGoal(audienceGoal);
       }
       reachGoal(UI_CLICK_GOAL, clickGoalParams(path, source));
     },

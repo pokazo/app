@@ -46,7 +46,7 @@ function faqHtml(faq) {
     .join("\n    ");
 }
 
-function landingBody(home) {
+function landingBody(home, audiencePages) {
   const leads = home.lead.map((line) => `<p>${escapeHtml(line)}</p>`).join("\n    ");
   const steps = home.steps
     .map((step) => `<li><strong>${escapeHtml(step.title)}</strong> — ${escapeHtml(step.text)}</li>`)
@@ -57,6 +57,9 @@ function landingBody(home) {
         `<article>\n      <h3>${escapeHtml(item.title)}</h3>\n      <p>${escapeHtml(item.text)}</p>\n    </article>`,
     )
     .join("\n    ");
+  const who = audiencePages
+    .map((p) => `<a href="/${p.slug}">${escapeHtml(p.chip)}</a>`)
+    .join(" ·\n      ");
   return `${headerHtml()}
 <main>
   <section>
@@ -75,11 +78,7 @@ function landingBody(home) {
   <section>
     <h2>Для кого</h2>
     <p>
-      <a href="/urok">Урок</a> ·
-      <a href="/doklad">Доклад</a> ·
-      <a href="/shkola">Школа</a> ·
-      <a href="/studenty">Студенты</a> ·
-      <a href="/business">Бизнес</a>
+      ${who}
     </p>
   </section>
   <section>
@@ -277,6 +276,7 @@ async function writePrerender(distDir, { dirParts, title, description, body, bod
 
 export async function runSeoBuild(distDir = defaultDist) {
   const home = JSON.parse(await readFile(join(webRoot, "src/home-copy.json"), "utf8"));
+  const audience = JSON.parse(await readFile(join(webRoot, "src/audience.json"), "utf8"));
   const indexPath = join(distDir, "index.html");
   let indexHtml = await readFile(indexPath, "utf8");
 
@@ -294,7 +294,7 @@ export async function runSeoBuild(distDir = defaultDist) {
     canonical: `${SITE}/`,
     jsonLd: [orgJsonLd(home), faqJsonLd(home.faq)],
   });
-  indexHtml = injectRoot(indexHtml, landingBody(home));
+  indexHtml = injectRoot(indexHtml, landingBody(home, audience));
   await writeFile(indexPath, indexHtml, "utf8");
 
   await writePrerender(distDir, {
@@ -309,7 +309,7 @@ export async function runSeoBuild(distDir = defaultDist) {
     dirParts: ["pricing"],
     title: "Тарифы и цены — Показо",
     description:
-      "Сколько стоит нейросеть для презентаций Показо: одна колода бесплатно, разовая генерация и безлимит на месяц.",
+      "Сколько стоит нейросеть для рабочих презентаций Показо: одна колода бесплатно, разовая генерация и безлимит на месяц.",
     bodyFile: "pricing-body.html",
   });
 
@@ -326,7 +326,6 @@ export async function runSeoBuild(distDir = defaultDist) {
     bodyFile: "privacy-body.html",
   });
 
-  const audience = JSON.parse(await readFile(join(webRoot, "src/audience.json"), "utf8"));
   const audienceResults = [];
   for (const page of audience) {
     const html = await writePrerender(distDir, {

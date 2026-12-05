@@ -1,8 +1,8 @@
 import audienceJson from "./audience.json";
 import type { ExampleThumbId } from "./components/ExampleThumb";
 
-/** SEO landings for Wordstat audience clusters — paths are slashless canonicals. */
-export type AudienceSlug = "urok" | "doklad" | "shkola" | "studenty" | "business";
+/** SEO landings for B2B Wordstat clusters — paths are slashless canonicals. */
+export type AudienceSlug = "business" | "pitch" | "sales" | "report";
 
 export type AudienceFaq = { q: string; a: string };
 
@@ -28,9 +28,16 @@ export function audienceBySlug(slug: string | undefined): AudiencePage | undefin
 
 export const AUDIENCE_PATHS = AUDIENCE_PAGES.map((p) => p.slug);
 
-/** Create-flow audience: landing slug, or general when opened from main /app (not school). */
+const SCHOOL_LEGACY = new Set(["urok", "doklad", "shkola", "studenty", "school"]);
+
+/**
+ * Create-flow audience: landing slug, or general.
+ * School/student legacy ids map to general (no school tone).
+ */
 export function sanitizeAudience(raw: string | null | undefined): AudienceSlug | "general" {
   const id = (raw ?? "").trim().toLowerCase();
   if (id === "biznes") return "business";
+  if (id === "investors") return "pitch";
+  if (SCHOOL_LEGACY.has(id)) return "general";
   return AUDIENCE_PATHS.includes(id as AudienceSlug) ? (id as AudienceSlug) : "general";
 }

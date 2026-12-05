@@ -25,7 +25,7 @@ import {
 
 export function LandingPromptForm(props: {
   placeholder: string;
-  /** Landing path slug, e.g. shkola from /shkola — shapes create prompts. */
+  /** Landing path slug, e.g. business from /business — shapes create prompts. */
   audience?: AudienceSlug;
 }) {
   const [topic, setTopic] = useState("");

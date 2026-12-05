@@ -27,12 +27,12 @@ describe("research-skill prompts", () => {
 
   it("expands landing path audience for prompts", () => {
     const user = researchUserPrompt({
-      topic: "Фотосинтез",
+      topic: "Презентация компании",
       locale: "ru",
-      audience: "shkola",
+      audience: "business",
     });
-    expect(user).toMatch(/\/shkola/);
-    expect(user).toMatch(/школьн/i);
+    expect(user).toMatch(/\/business/);
+    expect(user).toMatch(/бизнес|компани/i);
   });
 
   it("unavailable markdown mentions missing keys", () => {

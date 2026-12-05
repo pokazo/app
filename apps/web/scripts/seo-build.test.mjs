@@ -29,7 +29,7 @@ try {
   const shell = await readFile(join(dir, "shell.html"), "utf8");
   const pricing = await readFile(join(dir, "pricing/index.html"), "utf8");
   const offer = await readFile(join(dir, "legal/offer/index.html"), "utf8");
-  const urok = await readFile(join(dir, "urok/index.html"), "utf8");
+  const pitch = await readFile(join(dir, "pitch/index.html"), "utf8");
   const business = await readFile(join(dir, "business/index.html"), "utf8");
   const ld = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
     (match) => JSON.parse(match[1]),
@@ -61,22 +61,23 @@ try {
     ["shell noindex", shell.includes('content="noindex"')],
     ["pricing h1", pricing.includes("<h1>Тарифы</h1>")],
     ["pricing canonical", pricing.includes('href="https://pokazo.ru/pricing"')],
-    ["js hides prerender before paint", hidesPrerenderBeforePaint(pricing) && hidesPrerenderBeforePaint(index) && hidesPrerenderBeforePaint(urok)],
+    ["js hides prerender before paint", hidesPrerenderBeforePaint(pricing) && hidesPrerenderBeforePaint(index) && hidesPrerenderBeforePaint(pitch)],
     ["shell stays empty", /<div id="root"><\/div>/.test(shell) && !shell.includes('id="prerender"')],
     ["offer title", offer.includes("Публичная оферта")],
-    ["urok h1", urok.includes("<h1>Презентация к уроку</h1>")],
-    ["urok canonical", urok.includes('href="https://pokazo.ru/urok"')],
-    ["urok not main h1", !urok.includes("<h1>Нейросеть для презентаций</h1>")],
-    ["urok faq ld", urok.includes("FAQPage")],
-    ["urok examples", urok.includes("Фотосинтез") && urok.includes("ПДД")],
+    ["pitch h1", pitch.includes("<h1>Питч и презентация для инвесторов</h1>")],
+    ["pitch canonical", pitch.includes('href="https://pokazo.ru/pitch"')],
+    ["pitch not main h1", !pitch.includes("<h1>Нейросеть для презентаций</h1>")],
+    ["pitch faq ld", pitch.includes("FAQPage")],
+    ["no school links", !index.includes('href="/urok"') && !index.includes('href="/shkola"')],
     ["business h1", business.includes("<h1>Презентация компании или продукта</h1>")],
     ["business examples", business.includes("Компания") && business.includes("Партнёрам")],
     ["examples differ", new Set(exampleSets).size === audience.length],
-    ["landing audience links", index.includes('href="/urok"')],
+    ["landing audience links", index.includes('href="/business"') && index.includes('href="/pitch"')],
     ["landing contact link", index.includes('href="/contact"')],
     ["contact h1", (await readFile(join(dir, "contact/index.html"), "utf8")).includes("<h1>Контакты</h1>")],
     ["contact canonical", (await readFile(join(dir, "contact/index.html"), "utf8")).includes('href="https://pokazo.ru/contact"')],
     ["result ok", result.landingHasH1 && result.hasCanonical && result.hasFaqLd && result.audienceOk],
+    ["no school audience dirs", audience.every((p) => !["urok", "doklad", "shkola", "studenty"].includes(p.slug))],
   ];
   for (const page of audience) {
     const html = await readFile(join(dir, page.slug, "index.html"), "utf8");

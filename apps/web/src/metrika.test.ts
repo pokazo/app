@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   clickGoalParams,
+  ctaCreateGoalForPath,
+  CTA_CREATE_BUSINESS_GOAL,
+  CTA_CREATE_PITCH_GOAL,
+  CTA_CREATE_REPORT_GOAL,
+  CTA_CREATE_SALES_GOAL,
   nextMetrikaHit,
   notePageUrl,
   pkGoalId,
@@ -14,6 +19,18 @@ describe("pkGoalId", () => {
     expect(pkGoalId("cta-pricing-nav")).toBe("cta_pricing_nav");
     expect(pkGoalId("pricing-view")).toBe("pricing_view");
     expect(UI_CLICK_GOAL).toBe("ui_click");
+  });
+});
+
+describe("ctaCreateGoalForPath", () => {
+  it("maps B2B landings to audience create goals", () => {
+    expect(ctaCreateGoalForPath("/business")).toBe(CTA_CREATE_BUSINESS_GOAL);
+    expect(ctaCreateGoalForPath("/biznes")).toBe(CTA_CREATE_BUSINESS_GOAL);
+    expect(ctaCreateGoalForPath("/pitch/")).toBe(CTA_CREATE_PITCH_GOAL);
+    expect(ctaCreateGoalForPath("/sales")).toBe(CTA_CREATE_SALES_GOAL);
+    expect(ctaCreateGoalForPath("/report")).toBe(CTA_CREATE_REPORT_GOAL);
+    expect(ctaCreateGoalForPath("/")).toBeNull();
+    expect(ctaCreateGoalForPath("/app")).toBeNull();
   });
 });
 

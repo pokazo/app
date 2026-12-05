@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { audienceForPrompt, sanitizeAudience } from "./audience.js";
 
 describe("sanitizeAudience", () => {
-  it("keeps landing path slugs", () => {
-    expect(sanitizeAudience("shkola")).toBe("shkola");
-    expect(sanitizeAudience("Urok")).toBe("urok");
+  it("keeps B2B landing path slugs", () => {
     expect(sanitizeAudience("business")).toBe("business");
+    expect(sanitizeAudience("Pitch")).toBe("pitch");
+    expect(sanitizeAudience("sales")).toBe("sales");
+    expect(sanitizeAudience("report")).toBe("report");
     expect(sanitizeAudience("biznes")).toBe("business");
   });
 
@@ -15,17 +16,24 @@ describe("sanitizeAudience", () => {
     expect(sanitizeAudience(null)).toBe("general");
   });
 
-  it("keeps explicit school only when requested", () => {
-    expect(sanitizeAudience("school")).toBe("school");
-    expect(sanitizeAudience("shkola")).toBe("shkola");
+  it("maps school/student legacy to general", () => {
+    expect(sanitizeAudience("school")).toBe("general");
+    expect(sanitizeAudience("shkola")).toBe("general");
+    expect(sanitizeAudience("urok")).toBe("general");
+    expect(sanitizeAudience("studenty")).toBe("general");
+  });
+
+  it("maps investors to pitch", () => {
+    expect(sanitizeAudience("investors")).toBe("pitch");
   });
 });
 
 describe("audienceForPrompt", () => {
-  it("mentions entry path for landing slugs", () => {
-    expect(audienceForPrompt("shkola")).toMatch(/\/shkola/);
-    expect(audienceForPrompt("urok")).toMatch(/\/urok/);
-    expect(audienceForPrompt("studenty")).toMatch(/\/studenty/);
+  it("mentions entry path for B2B slugs", () => {
+    expect(audienceForPrompt("business")).toMatch(/\/business/);
+    expect(audienceForPrompt("pitch")).toMatch(/\/pitch/);
+    expect(audienceForPrompt("sales")).toMatch(/\/sales/);
+    expect(audienceForPrompt("report")).toMatch(/\/report/);
   });
 
   it("general does not assume school", () => {
@@ -33,9 +41,12 @@ describe("audienceForPrompt", () => {
     expect(audienceForPrompt("")).toMatch(/не предполагай школу/i);
   });
 
-  it("expands legacy codes without inventing a path", () => {
-    expect(audienceForPrompt("school")).toMatch(/школ/i);
-    expect(audienceForPrompt("business")).toMatch(/бизнес/i);
-    expect(audienceForPrompt("investors")).toMatch(/инвестор/i);
+  it("school legacy gets general business-leaning guidance", () => {
+    expect(audienceForPrompt("school")).toMatch(/не предполагай школу/i);
+    expect(audienceForPrompt("shkola")).not.toMatch(/\/shkola/);
+  });
+
+  it("expands pitch for investors alias", () => {
+    expect(audienceForPrompt("investors")).toMatch(/питч|инвестор/i);
   });
 });

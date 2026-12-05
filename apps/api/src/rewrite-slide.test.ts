@@ -27,7 +27,7 @@ describe("reviseOutlineSlide", () => {
     const out = await reviseOutlineSlide({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 2,
       previous: goodSlide,
       instruction: "добавь фото",
@@ -47,7 +47,7 @@ describe("reviseOutlineSlide", () => {
     const out = await reviseOutlineSlide({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 2,
       previous: goodSlide,
       instruction: "исправь",
@@ -65,7 +65,7 @@ describe("reviseOutlineSlide", () => {
     const out = await reviseOutlineSlide({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 1,
       previous: { ...goodSlide, visual: "hero" },
       instruction: "короче заголовок",
@@ -92,7 +92,7 @@ describe("reviseOutlineSlide", () => {
     const out = await reviseOutlineSlide({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 2,
       previous: goodSlide,
       instruction: "сделай timeline",
@@ -132,7 +132,7 @@ describe("reviseOutlineSlide", () => {
     const out = await reviseOutlineSlide({
       topic: "Волгодонск",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 2,
       previous: goodSlide,
       instruction: "полностью переделай, мне не нравится",

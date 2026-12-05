@@ -8,7 +8,7 @@ describe("runTopicResearch", () => {
     const result = await runTopicResearch({
       topic: "УАЗ",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       apiKey: "",
       folderId: "",
       model: {},
@@ -28,7 +28,7 @@ describe("runTopicResearch", () => {
     const result = await runTopicResearch({
       topic: "УАЗ",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       apiKey: "k",
       folderId: "f",
       model: { id: "mock" },
@@ -58,7 +58,7 @@ describe("runTopicResearch", () => {
       runTopicResearch({
         topic: "X",
         locale: "ru",
-        audience: "school",
+        audience: "business",
         apiKey: "k",
         folderId: "f",
         model: {},

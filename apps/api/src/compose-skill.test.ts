@@ -162,7 +162,7 @@ describe("outlineUserPrompt", () => {
     const prompt = outlineUserPrompt({
       topic: "Антон Бутов Kotlin",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideCount: 8,
     });
     expect(prompt).toMatch(/image-right/);
@@ -186,7 +186,7 @@ describe("outlineUserPrompt", () => {
     const prompt = outlineUserPrompt({
       topic: "УАЗ",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideCount: 8,
       researchMarkdown: "# Research: УАЗ\n\n## Факты\n| 150 л.с. | https://ex.com |",
     });
@@ -202,7 +202,7 @@ describe("outlineRevisePrompt", () => {
     const prompt = outlineRevisePrompt({
       topic: "Ростов",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideCount: 8,
       previous: { title: "X", slides: [] },
       issues: "1. [text_only] Слайд 2 только текст",
@@ -218,7 +218,7 @@ describe("outlineRevisePrompt", () => {
     const prompt = outlineRevisePrompt({
       topic: "Ростов",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideCount: 8,
       previous: { title: "X", slides: [] },
       issues: "empty",

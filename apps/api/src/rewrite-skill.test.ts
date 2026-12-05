@@ -67,7 +67,7 @@ describe("rewrite-skill prompts", () => {
     const p = reviseOutlineSlidePrompt({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 3,
       previous: sampleSlide,
       instruction: "сделай крупнее цифры",
@@ -86,7 +86,7 @@ describe("rewrite-skill prompts", () => {
     const p = reviseOutlineSlidePrompt({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 1,
       previous: { ...sampleSlide, visual: "hero" },
       instruction: "короче заголовок",
@@ -156,7 +156,7 @@ describe("rewrite-skill prompts", () => {
     const p = reviseOutlineSlidePrompt({
       topic: "Тема",
       locale: "ru",
-      audience: "school",
+      audience: "business",
       slideIndex: 2,
       previous: sampleSlide,
       instruction: "полностью переделай",

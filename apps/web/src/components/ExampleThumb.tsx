@@ -1,22 +1,14 @@
 export type ExampleThumbId =
-  | "photosynthesis"
-  | "pdd"
-  | "fractions"
-  | "report"
-  | "cosmos"
-  | "volcano"
-  | "war1812"
+  | "company"
+  | "product"
   | "pitch"
+  | "startup"
+  | "investors"
+  | "sales"
   | "kpi"
+  | "report"
   | "hire"
-  | "ai"
-  | "city-family"
-  | "class-hour"
-  | "eco"
-  | "defense"
-  | "seminar-ai"
-  | "med"
-  | "lesson";
+  | "ai";
 
 type Tone =
   | "moss"
@@ -44,56 +36,43 @@ type ThumbSpec = {
 };
 
 const SPECS: Record<ExampleThumbId, ThumbSpec> = {
-  photosynthesis: {
-    tone: "moss",
-    kicker: "Биология · 8 класс",
-    title: "Фотосинтез",
-    sub: "Свет → энергия растения",
+  company: {
+    tone: "ink",
+    kicker: "Компания",
+    title: "Кто мы и что делаем",
+    sub: "Оффер → аудитория → шаг",
   },
-  pdd: {
-    tone: "volt",
-    kicker: "ОБЖ · 2 класс",
-    title: "ПДД",
-    sub: "Правила, знаки, безопасный путь",
-    chips: ["Знак", "Переход", "Тест"],
-  },
-  fractions: {
-    tone: "candy",
-    kicker: "Математика · 5 класс",
-    title: "Дроби",
-    sub: "Пицца, доли и сравнение",
-    chips: ["½", "⅓", "¾"],
-  },
-  report: {
-    tone: "bricks",
-    kicker: "Школа",
-    title: "Как сделать доклад",
-    sub: "Тема → план → ссылка",
-    steps: ["Тема", "План", "Ссылка"],
-  },
-  cosmos: {
-    tone: "neon",
-    kicker: "Доклад · 6 класс",
-    title: "Космос",
-    sub: "Планеты, орбиты, вывод",
-  },
-  volcano: {
-    tone: "sunset",
-    kicker: "География",
-    title: "Вулканы",
-    sub: "Магма, извержение, карта",
-  },
-  war1812: {
-    tone: "amber",
-    kicker: "История",
-    title: "1812 год",
-    sub: "Причины → ход → итог",
+  product: {
+    tone: "ocean",
+    kicker: "Продукт",
+    title: "Кому и зачем",
+    sub: "Ценность на одном слайде",
   },
   pitch: {
-    tone: "ink",
-    kicker: "Работа",
+    tone: "volt",
+    kicker: "Питч",
     title: "Одна идея — один слайд",
     sub: "Без PowerPoint",
+  },
+  startup: {
+    tone: "neon",
+    kicker: "Стартап",
+    title: "Проблема → решение",
+    sub: "Рынок и метрики",
+    chips: ["Problem", "Solution", "Ask"],
+  },
+  investors: {
+    tone: "defense",
+    kicker: "Инвесторы",
+    title: "Питч-дек",
+    sub: "Структура на 10 минут",
+    chips: ["Why now", "Traction", "Ask"],
+  },
+  sales: {
+    tone: "amber",
+    kicker: "КП",
+    title: "Оффер клиенту",
+    sub: "Выгоды и следующий шаг",
   },
   kpi: {
     tone: "bricks",
@@ -102,61 +81,24 @@ const SPECS: Record<ExampleThumbId, ThumbSpec> = {
     sub: "Рост, конверсия, next step",
     chips: ["+18%", "OKR", "Go"],
   },
+  report: {
+    tone: "coral",
+    kicker: "Итоги",
+    title: "Отчёт о работе",
+    sub: "Период → цифры → вывод",
+    steps: ["Период", "Цифры", "Вывод"],
+  },
   hire: {
-    tone: "ocean",
-    kicker: "HR",
-    title: "Найм команды",
-    sub: "Роль → стек → оффер",
+    tone: "sunset",
+    kicker: "Партнёрам",
+    title: "Совместный шаг",
+    sub: "Роль → выгода → оффер",
   },
   ai: {
     tone: "split",
     kicker: "Показо",
     title: "Нейросеть собирает слайды",
     sub: "По теме за минуты",
-  },
-  "city-family": {
-    tone: "coral",
-    kicker: "Проект",
-    title: "Город моей семьи",
-    sub: "История, место, вывод",
-  },
-  "class-hour": {
-    tone: "neon",
-    kicker: "Классный час",
-    title: "Дружба в классе",
-    sub: "Ситуации и правила общения",
-  },
-  eco: {
-    tone: "moss",
-    kicker: "Экопроект",
-    title: "Меньше пластика",
-    sub: "Факт → действие → результат",
-  },
-  defense: {
-    tone: "defense",
-    kicker: "Вуз · защита",
-    title: "Курсовая",
-    sub: "Структура на 10 минут",
-    chips: ["Цель", "Метод", "Вывод"],
-  },
-  "seminar-ai": {
-    tone: "volt",
-    kicker: "Семинар",
-    title: "ИИ в науке",
-    sub: "Гипотеза → данные → спор",
-  },
-  med: {
-    tone: "wine",
-    kicker: "Мед · доклад",
-    title: "Клинический случай",
-    sub: "Анамнез, диагноз, план",
-  },
-  lesson: {
-    tone: "night",
-    kicker: "За один вечер",
-    title: "Урок готов",
-    sub: "Открыть в браузере",
-    chips: ["Тема", "Слайды", "Ссылка"],
   },
 };
 
